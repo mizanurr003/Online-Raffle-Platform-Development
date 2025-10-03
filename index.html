@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RafflePro - Online Raffle Platform</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- Header -->
+    <header class="w-full bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-['Pacifico'] text-2xl text-primary">RafflePro</div>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">Active Raffles</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">How It Works</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors">Login</a>
+                    <button class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">Sign Up</button>
+                </div>
+
+                <button class="md:hidden w-6 h-6 flex items-center justify-center">
+                    <i class="ri-menu-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background-image: url('https://readdy.ai/api/search-image?query=Exciting%20online%20raffle%20prizes%20floating%20in%20a%20bright%20modern%20digital%20space%20with%20golden%20tickets%2C%20gift%20boxes%2C%20luxury%20items%2C%20smartphones%2C%20and%20cash%20scattered%20around%2C%20vibrant%20colors%20with%20soft%20lighting%2C%20clean%20white%20background%20on%20the%20left%20side%20for%20text%20overlay%2C%20professional%20marketing%20style%2C%20high%20quality%203D%20rendered%20scene&width=1920&height=1080&seq=hero001&orientation=landscape'); background-size: cover; background-position: center;">
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent"></div>
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-left">
+                    <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                        Join Exciting Online Raffles & Win Amazing Prizes!
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Participate in thrilling online raffles with incredible prizes. From luxury electronics to cash rewards, your next big win is just a ticket away!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary text-white px-8 py-4 text-lg !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">Browse Raffles</button>
+                        <button class="border-2 border-primary text-primary px-8 py-4 text-lg !rounded-button hover:bg-primary hover:text-white transition-colors whitespace-nowrap">How It Works</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Raffles -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Featured Raffles</h2>
+                <p class="text-xl text-gray-600">Don't miss out on these amazing prizes!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Latest%20iPhone%2015%20Pro%20Max%20smartphone%20in%20elegant%20packaging%20with%20premium%20accessories%20on%20clean%20white%20background%2C%20professional%20product%20photography%2C%20modern%20tech%20gadget%2C%20high-end%20mobile%20device&width=400&height=300&seq=raffle001&orientation=landscape"
+                            alt="iPhone 15 Pro Max" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">iPhone 15 Pro Max</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-primary">$1,199</span>
+                            <span class="text-sm text-gray-500">2,847 entries</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Time remaining</span>
+                                <span class="font-semibold">2d 14h 32m</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-600">Ticket Price: $5</span>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">Enter Raffle</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Stack%20of%20cash%20money%20bills%20in%20various%20denominations%20with%20golden%20coins%20scattered%20around%2C%20luxury%20wealth%20concept%2C%20clean%20white%20background%2C%20professional%20financial%20photography%2C%20crisp%20dollar%20bills&width=400&height=300&seq=raffle002&orientation=landscape"
+                            alt="Cash Prize" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">$5,000 Cash Prize</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-primary">$5,000</span>
+                            <span class="text-sm text-gray-500">1,923 entries</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Time remaining</span>
+                                <span class="font-semibold">5d 8h 15m</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-600">Ticket Price: $10</span>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">Enter Raffle</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Luxury%20gaming%20laptop%20with%20RGB%20keyboard%20and%20high-end%20specifications%2C%20modern%20gaming%20setup%20with%20accessories%2C%20professional%20tech%20photography%2C%20clean%20white%20background%2C%20premium%20computer%20hardware&width=400&height=300&seq=raffle003&orientation=landscape"
+                            alt="Gaming Laptop" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Gaming Laptop RTX 4080</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-2xl font-bold text-primary">$2,499</span>
+                            <span class="text-sm text-gray-500">3,156 entries</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Time remaining</span>
+                                <span class="font-semibold">1d 22h 47m</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-600">Ticket Price: $8</span>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">Enter Raffle</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600">Simple steps to win amazing prizes</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-search-line text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">1. Choose Your Raffle</h3>
+                    <p class="text-gray-600">Browse through our exciting collection of raffles and find the perfect prize that matches your interests.</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-ticket-line text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">2. Purchase Tickets</h3>
+                    <p class="text-gray-600">Buy your raffle tickets securely online. The more tickets you have, the higher your chances of winning!</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ri-trophy-line text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">3. Win Amazing Prizes</h3>
+                    <p class="text-gray-600">Wait for the draw and get notified instantly if you win. Prizes are delivered directly to your doorstep!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Raffle Categories</h2>
+                <p class="text-xl text-gray-600">Find raffles that match your interests</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-smartphone-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Electronics</h3>
+                    <p class="text-sm text-gray-600">Latest gadgets & tech</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-plane-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Travel</h3>
+                    <p class="text-sm text-gray-600">Dream destinations</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-money-dollar-circle-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Cash Prizes</h3>
+                    <p class="text-sm text-gray-600">Instant cash rewards</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-gem-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Luxury Items</h3>
+                    <p class="text-sm text-gray-600">Premium products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Winners -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Recent Winners</h2>
+                <p class="text-xl text-gray-600">Congratulations to our lucky winners!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl p-8 text-center">
+                    <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-user-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Sarah Johnson</h3>
+                    <p class="text-primary font-semibold mb-3">Won iPhone 14 Pro</p>
+                    <p class="text-gray-600 italic">"I couldn't believe it when I got the call! This platform is amazing and totally legitimate."</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-8 text-center">
+                    <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-user-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Michael Chen</h3>
+                    <p class="text-primary font-semibold mb-3">Won $3,000 Cash</p>
+                    <p class="text-gray-600 italic">"The money came in handy for my vacation. Will definitely participate in more raffles!"</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-8 text-center">
+                    <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-user-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Emma Rodriguez</h3>
+                    <p class="text-primary font-semibold mb-3">Won Gaming Laptop</p>
+                    <p class="text-gray-600 italic">"Perfect timing! I needed a new laptop for college. Thank you RafflePro!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="py-20 bg-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center text-white">
+                <div>
+                    <div class="text-4xl font-bold mb-2">$2.4M+</div>
+                    <div class="text-blue-100">Total Prizes Given</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">15,847</div>
+                    <div class="text-blue-100">Happy Winners</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">234</div>
+                    <div class="text-blue-100">Active Raffles</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">98.5%</div>
+                    <div class="text-blue-100">Customer Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4">Never Miss a Raffle</h2>
+            <p class="text-xl text-gray-300 mb-8">Subscribe to get notified about new raffles and exclusive offers</p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-button border-none focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                <button class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="font-['Pacifico'] text-2xl text-primary mb-4">RafflePro</div>
+                    <p class="text-gray-300 mb-4">The most trusted online raffle platform with amazing prizes and transparent draws.</p>
+                    <div class="flex space-x-4">
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-facebook-fill text-xl"></i>
+                        </div>
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-twitter-fill text-xl"></i>
+                        </div>
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-instagram-fill text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Active Raffles</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Winners Gallery</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Responsible Gaming</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <div class="w-5 h-5 flex items-center justify-center mr-2">
+                                <i class="ri-mail-line"></i>
+                            </div>
+                            support@rafflepro.com
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-5 h-5 flex items-center justify-center mr-2">
+                                <i class="ri-phone-line"></i>
+                            </div>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-5 h-5 flex items-center justify-center mr-2">
+                                <i class="ri-time-line"></i>
+                            </div>
+                            24/7 Support
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm">© 2025 RafflePro. All rights reserved.</p>
+                    <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-visa-fill text-2xl"></i>
+                        </div>
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-mastercard-fill text-2xl"></i>
+                        </div>
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-paypal-fill text-2xl"></i>
+                        </div>
+                        <span class="text-gray-400 text-sm">SSL Secured</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script id="countdown-timer">
+        document.addEventListener('DOMContentLoaded', function() {
+            function updateCountdowns() {
+                const countdownElements = document.querySelectorAll('[data-countdown]');
+                countdownElements.forEach(element => {
+                    const endTime = element.getAttribute('data-countdown');
+                    const now = new Date().getTime();
+                    const distance = endTime - now;
+
+                    if (distance > 0) {
+                        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+                        element.textContent = `${days}d ${hours}h ${minutes}m`;
+                    } else {
+                        element.textContent = 'Ended';
+                    }
+                });
+            }
+
+            updateCountdowns();
+            setInterval(updateCountdowns, 60000);
+        });
+    </script>
+
+    <script id="mobile-menu">
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.querySelector('.md\\:hidden button');
+            const nav = document.querySelector('nav');
+
+            if (menuButton) {
+                menuButton.addEventListener('click', function() {
+                    nav.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
